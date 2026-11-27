@@ -1,0 +1,2 @@
+.sound-toggle{white-space:nowrap;letter-spacing:1px}.sound-toggle[aria-pressed="false"]{opacity:.65}.game-header{background:linear-gradient(110deg,#191722,#10111d)}.arena-container{background:#161520}.cinematic-banner{border-top:1px solid #b6935966;border-bottom:1px solid #b6935966}.start-overlay h2{text-shadow:0 0 24px #d7a25c66,0 2px 5px #000}
+@media(max-width:800px){.sound-toggle{padding:7px;font-size:9px}.header-actions{gap:6px}}

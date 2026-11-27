@@ -1,0 +1,10 @@
+// Original synthesized sound effects; no external media or downloads.
+let context: AudioContext | undefined;
+let enabled=true;
+export function setAudioEnabled(value:boolean){enabled=value;}
+export async function unlockAudio(){try{context??=new AudioContext();if(context.state==='suspended')await context.resume();}catch{/* Audio is optional. */}}
+function tone(freq:number,end:number,length:number,volume:number,type:OscillatorType='sine',delay=0){if(!enabled||!context||context.state!=='running')return;const t=context.currentTime+delay;const o=context.createOscillator(),g=context.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(end,t+length);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(volume,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+length);o.connect(g);g.connect(context.destination);o.start(t);o.stop(t+length);}
+function noise(length:number,volume:number,frequency:number,delay=0){if(!enabled||!context||context.state!=='running')return;const t=context.currentTime+delay;const buffer=context.createBuffer(1,Math.ceil(context.sampleRate*length),context.sampleRate);const data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*(1-i/data.length);const s=context.createBufferSource(),f=context.createBiquadFilter(),g=context.createGain();s.buffer=buffer;f.type='lowpass';f.frequency.value=frequency;g.gain.value=volume;s.connect(f);f.connect(g);g.connect(context.destination);s.start(t);}
+export function playSound(kind:'select'|'step'|'strike'|'magic'|'impact'|'victory',heavy=false){
+ switch(kind){case 'select':tone(520,380,.09,.035);break;case 'step':noise(.13,.12,380);tone(90,45,.12,.045);break;case 'strike':noise(.24,.16,2600);tone(320,95,.19,.06,'triangle');break;case 'magic':tone(220,1100,.35,.07,'sine');tone(440,1800,.3,.025,'triangle');break;case 'impact':noise(.65,.25,heavy?700:1600);tone(heavy?65:105,32,.5,.16);noise(.45,.12,2900,.13);break;case 'victory':[261.63,329.63,392,523.25].forEach((n,i)=>tone(n,n,.55,.055,'triangle',i*.13));break;}
+}
